@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conteo sacramental JW10</title>
+<meta name="description" content="Conteo de asistencia a la reunión sacramental del Barrio Jordan Willows 10.">
+<meta name="theme-color" content="#1f5f9e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Conteo JW10">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --fg: #1a2430;
+  --muted: #6b7887;
+  --line: #d5dde6;
+  --ring: #1f5f9e;
+  --ring-soft: #dfe9f4;
+  --danger: #b3261e;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e141b; --card: #151d26; --fg: #e9eef4; --muted: #8c9aab; --line: #263444; --ring: #74b2ee; --ring-soft: #1a2a3b; --danger: #f2867e; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font);
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+button, select, input { font: inherit; color: var(--fg); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+
+header { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+h1 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
+h1 small { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+.domingo { appearance: none; -webkit-appearance: none; background: none; border: 0; border-bottom: 1px solid var(--muted); color: var(--fg); font-size: 1rem; font-weight: 600; padding: 4px 22px 4px 4px; text-align: center; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.domingo option { color: var(--fg); background: var(--card); }
+
+.circle { appearance: none; cursor: pointer; border: 0; border-radius: 50%;
+  width: min(68vw, 290px); aspect-ratio: 1; background: var(--ring-soft); color: var(--fg);
+  box-shadow: inset 0 0 0 6px var(--ring);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .08s ease, box-shadow .08s ease; }
+.circle:active { transform: scale(.96); box-shadow: inset 0 0 0 10px var(--ring); }
+.num { font-weight: 700; font-size: clamp(4rem, 21vw, 6.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.tap { font-size: .85rem; color: var(--muted); }
+
+.controls { display: flex; gap: 28px; align-items: center; margin-top: -8px; }
+.link { appearance: none; background: none; border: 0; font-size: .95rem; color: var(--muted); cursor: pointer; padding: 8px 6px; }
+.link:disabled { opacity: .4; cursor: default; }
+.link.danger { color: var(--danger); }
+.confirm { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .92rem; margin-top: -8px; }
+.confirm .row { display: flex; gap: 24px; }
+
+.card { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card label { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.card select, .card input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; background: var(--card); font-size: 1rem; }
+.otro { display: flex; flex-direction: column; gap: 8px; }
+
+.send { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.pill { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 11px 8px; cursor: pointer; }
+.pill.main { background: var(--ring); border-color: var(--ring); color: var(--card); }
+.msg { font-size: .85rem; color: var(--muted); min-height: 1.2em; margin: -12px 0 0; text-align: center; white-space: pre-wrap; }
+
+.notas { width: 100%; font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.notas summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.notas ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .circle { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Barrio Jordan Willows 10<small>Asistencia sacramental</small></h1>
+    <select class="domingo" id="domingo" aria-label="Domingo"></select>
+  </header>
+
+  <button class="circle" id="add" aria-label="Sumar una persona">
+    <span class="num" id="num" aria-live="polite">0</span>
+    <span class="tap">toca para contar</span>
+  </button>
+
+  <div class="controls" id="controls">
+    <button class="link" id="undo" type="button">− 1</button>
+    <button class="link danger" id="reset" type="button">Reiniciar</button>
+  </div>
+  <div class="confirm" id="confirm" hidden>
+    <span>¿Poner el conteo en cero?</span>
+    <div class="row">
+      <button class="link" id="no" type="button">Cancelar</button>
+      <button class="link danger" id="yes" type="button">Sí, reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label for="quien">¿Quién envía el conteo?</label>
+    <select id="quien"></select>
+    <div class="otro" id="otro" hidden>
+      <input id="otro-nombre" type="text" placeholder="Su nombre (ej. Hno. Juan Pérez)" autocomplete="name" aria-label="Su nombre">
+      <input id="otro-llam" type="text" placeholder="Su llamamiento (ej. Secretario de quórum)" aria-label="Su llamamiento">
+    </div>
+  </div>
+
+  <div class="send">
+    <a class="pill main" id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="pill" id="sms" href="sms:">Mensaje</a>
+    <button class="pill" id="copy" type="button">Copiar</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+
+  <details class="notas">
+    <summary>Cómo usarlo</summary>
+    <ul>
+      <li><b>Ábralo antes de la reunión.</b> Una vez abierto funciona aunque falle el internet de la capilla.</li>
+      <li>El conteo se guarda <b>solo en este teléfono</b>. Si dos personas cuentan, cada una tiene su propio número.</li>
+      <li><b>Guárdelo como app:</b> en iPhone, Safari → botón Compartir → «Agregar a inicio». En Android, Chrome → menú ⋮ → «Agregar a la pantalla principal».</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  // ── Lista de quienes envían el conteo. Para cambiarla, edite solo esta parte. ──
+  var PERSONAS = [
+    { nombre: 'Hno. Edgar Kevin Chacón Da Silva', llamamiento: 'Obispo' },
+    { nombre: 'Hno. José Alejandro Rodríguez Melo', llamamiento: 'Primer consejero del obispado' },
+    { nombre: 'Hno. Gavin Daniel Litster', llamamiento: 'Segundo consejero del obispado' },
+    { nombre: 'Hno. Diego Fernando Alfonso Moreno', llamamiento: 'Secretario ejecutivo' },
+    { nombre: 'Hno. Craig Sumner', llamamiento: 'Secretario ejecutivo asistente' },
+    { nombre: 'Hno. Carlos Hernandez', llamamiento: 'Secretario de barrio' },
+    { nombre: 'Hno. Yeison Elías Genes Vitola', llamamiento: 'Secretario auxiliar' },
+    { nombre: 'Hno. Cesar Antonio Castro Gaona', llamamiento: 'Secretario auxiliar de membresía' },
+    { nombre: 'Hno. David John Davis', llamamiento: 'Secretario auxiliar de finanzas' }
+  ];
+
+  var KEY = 'jw10-conteo-sacramental-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  var st = { conteos: {}, quien: '', otroNombre: '', otroLlam: '' };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && p.conteos) st = Object.assign(st, p); } } catch (e) {}
+  function guardar() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function nombreDom(d) { return 'Domingo ' + d.getDate() + ' de ' + meses[d.getMonth()]; }
+
+  // Domingo de hoy, o el próximo si hoy no es domingo. Lista: 8 semanas atrás y 4 adelante.
+  var hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+  var base = new Date(hoy); base.setDate(hoy.getDate() + ((7 - hoy.getDay()) % 7));
+  var fechas = {}, sel = $('domingo');
+  for (var i = -8; i <= 4; i++) {
+    var d = new Date(base); d.setDate(base.getDate() + 7 * i);
+    var k = iso(d); fechas[k] = d;
+    var o = document.createElement('option'); o.value = k; sel.appendChild(o);
+  }
+  var actual = iso(base);
+  sel.value = actual;
+
+  // Quién envía
+  var q = $('quien');
+  var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Elija su nombre'; q.appendChild(ph);
+  PERSONAS.forEach(function (p, i) {
+    var o = document.createElement('option'); o.value = String(i); o.textContent = p.nombre + ' — ' + p.llamamiento; q.appendChild(o);
+  });
+  var ot = document.createElement('option'); ot.value = 'otro'; ot.textContent = 'Otra persona (escribir nombre)'; q.appendChild(ot);
+  if (st.quien === 'otro' || PERSONAS[st.quien]) q.value = st.quien;
+  $('otro-nombre').value = st.otroNombre || '';
+  $('otro-llam').value = st.otroLlam || '';
+
+  function n() { return st.conteos[actual] || 0; }
+  function remitente() {
+    if (q.value === 'otro') {
+      var nom = $('otro-nombre').value.trim(), ll = $('otro-llam').value.trim();
+      return nom ? nom + (ll ? ', ' + ll : '') : '';
+    }
+    var p = PERSONAS[q.value];
+    return p ? p.nombre + ', ' + p.llamamiento : '';
+  }
+  function texto() {
+    var d = fechas[actual], r = remitente();
+    return 'Asistencia sacramental\n' +
+      'Barrio Jordan Willows 10\n' +
+      nombreDom(d) + ' de ' + d.getFullYear() + '\n\n' +
+      'Total: ' + n() + ' personas' +
+      (r ? '\n\nEnviado por: ' + r : '');
+  }
+
+  function render() {
+    $('num').textContent = n();
+    $('undo').disabled = n() === 0;
+    Array.prototype.forEach.call(sel.options, function (o) {
+      var c = st.conteos[o.value];
+      o.textContent = nombreDom(fechas[o.value]) + (c ? ' · ' + c : '');
+    });
+    $('otro').hidden = q.value !== 'otro';
+    var t = encodeURIComponent(texto());
+    $('wa').href = 'https://wa.me/?text=' + t;
+    $('sms').href = 'sms:?&body=' + t;
+    guardar();
+  }
+  function set(v) { if (v > 0) st.conteos[actual] = v; else delete st.conteos[actual]; render(); }
+
+  sel.addEventListener('change', function () { actual = sel.value; $('msg').textContent = ''; render(); });
+  $('add').addEventListener('click', function () { set(n() + 1); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} });
+  $('undo').addEventListener('click', function () { if (n() > 0) set(n() - 1); });
+  $('reset').addEventListener('click', function () { if (!n()) return; $('controls').hidden = true; $('confirm').hidden = false; $('no').focus(); });
+  function cerrar() { $('confirm').hidden = true; $('controls').hidden = false; }
+  $('no').addEventListener('click', cerrar);
+  $('yes').addEventListener('click', function () { set(0); cerrar(); });
+
+  q.addEventListener('change', function () { st.quien = q.value; render(); if (q.value === 'otro') $('otro-nombre').focus(); });
+  $('otro-nombre').addEventListener('input', function () { st.otroNombre = this.value; render(); });
+  $('otro-llam').addEventListener('input', function () { st.otroLlam = this.value; render(); });
+
+  function avisoSinNombre(e) {
+    if (remitente()) return true;
+    e.preventDefault();
+    $('msg').textContent = 'Primero elija o escriba su nombre.';
+    q.focus();
+    return false;
+  }
+  $('wa').addEventListener('click', avisoSinNombre);
+  $('sms').addEventListener('click', avisoSinNombre);
+  $('copy').addEventListener('click', function (e) {
+    if (!avisoSinNombre(e)) return;
+    var t = texto();
+    try { navigator.clipboard.writeText(t).then(function () { $('msg').textContent = 'Copiado. Péguelo donde quiera.'; }, function () { $('msg').textContent = t; }); }
+    catch (err) { $('msg').textContent = t; }
+  });
+
+  // Mantener la pantalla encendida mientras se cuenta
+  function wake() { try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () {}); } catch (e) {} }
+  document.addEventListener('visibilitychange', wake);
+  wake();
+  render();
+})();
+</script>
+</body>
+</html>
